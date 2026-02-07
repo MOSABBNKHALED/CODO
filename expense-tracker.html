@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#4CAF50">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>مصاريفي - إدارة المصاريف الشخصية</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="expense-style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>💰 مصاريفي</h1>
+            <button id="install-btn" class="install-btn hidden">📥 تنزيل التطبيق</button>
+        </header>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="card balance-card">
+                <div class="card-icon">💵</div>
+                <div class="card-content">
+                    <div class="card-label">إجمالي المصاريف</div>
+                    <div class="card-value" id="total-expenses">0 ر.س</div>
+                </div>
+            </div>
+            <div class="card income-card">
+                <div class="card-icon">📊</div>
+                <div class="card-content">
+                    <div class="card-label">هذا الشهر</div>
+                    <div class="card-value" id="month-expenses">0 ر.س</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-tab="add">➕ إضافة</button>
+            <button class="tab" data-tab="list">📋 القائمة</button>
+            <button class="tab" data-tab="stats">📊 الإحصائيات</button>
+        </div>
+
+        <!-- Add Expense Tab -->
+        <div class="tab-content active" id="add-tab">
+            <form id="expense-form" class="expense-form">
+                <div class="form-group">
+                    <label>المبلغ (ر.س)</label>
+                    <input type="number" id="amount" step="0.01" placeholder="0.00" required>
+                </div>
+
+                <div class="form-group">
+                    <label>التصنيف</label>
+                    <select id="category" required>
+                        <option value="">اختر التصنيف</option>
+                        <option value="طعام">🍔 طعام</option>
+                        <option value="مواصلات">🚗 مواصلات</option>
+                        <option value="فواتير">💡 فواتير</option>
+                        <option value="ترفيه">🎮 ترفيه</option>
+                        <option value="صحة">💊 صحة</option>
+                        <option value="تسوق">🛒 تسوق</option>
+                        <option value="تعليم">📚 تعليم</option>
+                        <option value="أخرى">📦 أخرى</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>الوصف</label>
+                    <input type="text" id="description" placeholder="مثال: غداء في المطعم" required>
+                </div>
+
+                <div class="form-group">
+                    <label>التاريخ</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">💾 حفظ المصروف</button>
+            </form>
+        </div>
+
+        <!-- List Tab -->
+        <div class="tab-content" id="list-tab">
+            <div class="list-header">
+                <input type="text" id="search" class="search-input" placeholder="🔍 بحث...">
+                <button id="export-btn" class="btn btn-secondary">📥 تصدير Excel</button>
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="today">اليوم</button>
+                <button class="filter-btn" data-filter="week">الأسبوع</button>
+                <button class="filter-btn" data-filter="month">الشهر</button>
+            </div>
+
+            <div id="expenses-list" class="expenses-list"></div>
+        </div>
+
+        <!-- Stats Tab -->
+        <div class="tab-content" id="stats-tab">
+            <div class="stats-container">
+                <h3>الإحصائيات حسب التصنيف</h3>
+                <div id="category-stats" class="category-stats"></div>
+                
+                <h3 style="margin-top: 30px;">آخر 7 أيام</h3>
+                <div id="daily-chart" class="daily-chart"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="expense-app.js"></script>
+</body>
+</html>
